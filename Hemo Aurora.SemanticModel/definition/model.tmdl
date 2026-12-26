@@ -1,0 +1,36 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dComponente","dDoador","dHospital","dTipoSanguineo","dUnidade","fBolsas","fDoacoes","fSaidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dComponente
+ref table dDoador
+ref table DateTableTemplate_5412bb94-3634-4fe4-8133-469da34fb5dc
+ref table LocalDateTable_be85bef7-e8ad-40a5-9f71-7bec205a8f06
+ref table dHospital
+ref table dTipoSanguineo
+ref table dUnidade
+ref table fBolsas
+ref table LocalDateTable_22524546-04ed-4f3b-945d-4f701e403248
+ref table LocalDateTable_989f23c4-03ba-48e9-a2e2-6b59cf489e8b
+ref table fDoacoes
+ref table fSaidas
+ref table LocalDateTable_e2fb47ed-af1a-4add-973f-34ec2910c378
+ref table LocalDateTable_056b00da-c6d5-48e6-b351-087be4f0a92c
+ref table dCalendario
+ref table LocalDateTable_fa791dd9-b6dc-41fb-be64-b2735a2d9ab1
+ref table Medidas
+ref table 'Estoque e Descarte'
+
+ref cultureInfo pt-BR
+

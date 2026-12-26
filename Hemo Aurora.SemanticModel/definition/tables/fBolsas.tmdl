@@ -1,0 +1,118 @@
+table fBolsas
+	lineageTag: 9ea397df-3f6b-42bf-a7e0-6e5a444bbc08
+
+	column id_bolsa
+		dataType: int64
+		formatString: 0
+		lineageTag: 27530029-f89c-4fca-87a2-8644c1ce44f2
+		summarizeBy: sum
+		sourceColumn: id_bolsa
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_doacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fa3e5d5-669d-47e0-96fd-09eb17b3f0f2
+		summarizeBy: sum
+		sourceColumn: id_doacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: efd35db6-471e-4477-b0d2-fb363170a762
+		summarizeBy: none
+		sourceColumn: id_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column componente
+		dataType: string
+		lineageTag: c095d4ab-d332-443c-9ca0-980c27e013b2
+		summarizeBy: none
+		sourceColumn: componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_sanguineo
+		dataType: string
+		lineageTag: e7dc627d-5a61-4018-8570-c9a647ada8c1
+		summarizeBy: none
+		sourceColumn: tipo_sanguineo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_producao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4a8c1453-6fc0-45d6-880d-3d87962d2d30
+		summarizeBy: none
+		sourceColumn: data_producao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_validade
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b07faea1-d89d-4fab-8f09-ef6aaa4e416a
+		summarizeBy: none
+		sourceColumn: data_validade
+
+		variation Variação
+			isDefault
+			relationship: 96a66e72-530a-4db7-a921-e90f60aac386
+			defaultHierarchy: LocalDateTable_22524546-04ed-4f3b-945d-4f701e403248.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: 463dd9de-d840-4ad7-a136-fbcba8444486
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo_descarte
+		dataType: string
+		lineageTag: 921aea47-6504-4ea9-bbb8-4db1f8b48e03
+		summarizeBy: none
+		sourceColumn: motivo_descarte
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_baixa
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79772317-c56f-49b7-803d-58032e48968c
+		summarizeBy: none
+		sourceColumn: data_baixa
+
+		variation Variação
+			isDefault
+			relationship: 26bdba99-3b65-4e69-8ba1-349d70c579b7
+			defaultHierarchy: LocalDateTable_989f23c4-03ba-48e9-a2e2-6b59cf489e8b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fBolsas = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_fBolsas"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

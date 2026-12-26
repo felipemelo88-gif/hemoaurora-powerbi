@@ -1,0 +1,110 @@
+table 'Estoque e Descarte'
+	lineageTag: c799310b-a208-4d0e-9876-0b0f283926f4
+
+	measure 'Bolsas Produzidas' = COUNTROWS ( fBolsas )
+		formatString: #,##0
+		lineageTag: 5a657d28-7f82-4bf9-a29a-6341ecf9c357
+
+	measure 'Bolsas Descartadas' =
+			
+			CALCULATE ( [Bolsas Produzidas], fBolsas[status] = "Descartada" )
+		formatString: #,##0
+		lineageTag: dc4d68f4-093c-429e-a6eb-ab6d34178bf3
+
+	measure 'Taxa de Descarte' = DIVIDE ( [Bolsas Descartadas], [Bolsas Produzidas] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c4dca7a0-3786-4853-be55-92b10191feba
+
+	measure 'Descartes por Vencimento' =
+			
+			CALCULATE ( [Bolsas Descartadas], fBolsas[motivo_descarte] = "Vencimento" )
+		formatString: #,##0
+		lineageTag: 70844e7c-fac7-4d1c-a7e0-0ece686a518a
+
+	measure '% Descarte por Vencimento' = DIVIDE ( [Descartes por Vencimento], [Bolsas Descartadas] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e9ce17b9-d773-41d1-8a24-dd2c04cc5537
+
+	measure 'Estoque Hoje' =
+			
+			VAR H = [Hoje]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( fBolsas ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fBolsas[data_producao] <= H,
+			        ISBLANK ( fBolsas[data_baixa] ) || fBolsas[data_baixa] > H
+			    )
+		formatString: #,##0
+		lineageTag: 1cebe77d-843d-44a8-b7a8-31487cf1c366
+
+	measure 'Vencendo em 7 Dias' =
+			
+			VAR H = [Hoje]
+			RETURN
+			    CALCULATE (
+			        [Estoque Hoje],
+			        fBolsas[data_validade] >= H,
+			        fBolsas[data_validade] <= H + 7
+			    )
+		formatString: #,##0
+		lineageTag: 8f0525cb-2d76-4fbb-8305-414b62c72187
+
+	measure 'Saídas Médias por Dia (30d)' =
+			
+			VAR H = [Hoje]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( fSaidas ),
+			        REMOVEFILTERS ( dCalendario ),
+			        fSaidas[data_saida] > H - 30,
+			        fSaidas[data_saida] <= H
+			    ) / 30
+		formatString: 0.0
+		lineageTag: 9512f584-a5d2-5d38-9797-71b4a28383a1
+
+	measure 'Cobertura de Estoque (dias)' =
+			
+			DIVIDE ( [Estoque Hoje], [Saídas Médias por Dia (30d)] )
+		formatString: 0.0
+		lineageTag: 4c1dd851-b7ee-50b6-a6e6-b557b9baa073
+
+	measure 'Cor Cobertura' =
+			
+			VAR c = [Cobertura de Estoque (dias)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( c ), BLANK (),
+			        c < 7,  "#E0565B",
+			        c < 15, "#E3A008",
+			        "#2E8B57"
+			    )
+		lineageTag: d2b0dd34-a3e4-52d0-b250-70fc7c89cfca
+
+	measure 'Dias para Vencer' =
+			
+			IF (
+			    [Vencendo em 7 Dias] > 0,
+			    INT ( MIN ( fBolsas[data_validade] ) - [Hoje] )
+			)
+		formatString: #,##0
+		lineageTag: 23a04892-218c-51fa-98f6-30c782d06d09
+
+	column Column
+		formatString: 0
+		lineageTag: 7cfd3601-1169-44e2-a3bb-66dabd28b3ea
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Estoque e Descarte' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 048191d1229a4cfeb1c320cd38e1d871
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

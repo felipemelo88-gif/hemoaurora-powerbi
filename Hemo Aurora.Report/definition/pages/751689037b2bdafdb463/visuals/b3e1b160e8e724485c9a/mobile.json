@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.8.0/schema.json",
+  "position": {
+    "x": 4,
+    "y": 600,
+    "z": 18000,
+    "height": 220,
+    "width": 316,
+    "tabOrder": 18000
+  },
+  "objects": {
+    "categoryAxis": [
+      {
+        "properties": {
+          "initialScrollPosition": {
+            "expr": {
+              "Literal": {
+                "Value": "'end'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

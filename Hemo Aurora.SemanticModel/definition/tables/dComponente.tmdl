@@ -1,0 +1,43 @@
+table dComponente
+	lineageTag: 05e79bfc-5b2c-4559-aed9-0740d069712a
+
+	column componente
+		dataType: string
+		lineageTag: f1a8fb70-c543-44ec-a057-a497cce0c074
+		summarizeBy: none
+		sourceColumn: componente
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_componente
+		dataType: string
+		lineageTag: 724acda9-0489-47f9-bad6-35cfe52a6232
+		summarizeBy: none
+		sourceColumn: nome_componente
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 82909283-1c8d-4a40-917d-4055872167a2
+		summarizeBy: sum
+		sourceColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dComponente = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_dComponente"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

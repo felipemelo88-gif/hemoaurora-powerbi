@@ -1,0 +1,50 @@
+table dTipoSanguineo
+	lineageTag: 8c3b7858-52e0-40b6-ba1c-2b400ac2bf96
+
+	column tipo_sanguineo
+		dataType: string
+		lineageTag: b8870125-06b3-4341-ae6c-5492e984a86c
+		summarizeBy: none
+		sourceColumn: tipo_sanguineo
+		sortByColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_abo
+		dataType: string
+		lineageTag: c132f6f2-932b-4657-8645-f564bfdf0704
+		summarizeBy: none
+		sourceColumn: grupo_abo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fator_rh
+		dataType: string
+		lineageTag: ba62d775-7f40-45c2-a53c-a0a926ba4eaf
+		summarizeBy: none
+		sourceColumn: fator_rh
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c95edb0-e1ab-4cf0-a289-b6b26b5e5f5b
+		summarizeBy: sum
+		sourceColumn: ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dTipoSanguineo = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_dTipoSanguineo"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

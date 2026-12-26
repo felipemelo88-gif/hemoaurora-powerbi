@@ -1,0 +1,148 @@
+table Medidas
+	lineageTag: aa46b62d-0d21-43c6-af40-0037244b0fc3
+
+	measure Doações = ```
+			COUNTROWS(fDoacoes) 
+			```
+		formatString: #,##0
+		lineageTag: 18329028-81bf-463d-9c32-73b2f847eedf
+
+	measure Hoje = DATE ( 2026, 10, 31 )
+		formatString: General Date
+		lineageTag: 8569a3d9-c518-4e8c-8eb6-5f71f8f72ea9
+
+	measure 'Doações Aptas' =
+			
+			CALCULATE ( [Doações], fDoacoes[resultado_triagem] = "Apto" )
+		formatString: #,##0
+		lineageTag: a156b18e-b511-49ca-a669-0deefc3882c3
+
+	measure 'Doações Inaptas' =
+			
+			CALCULATE ( [Doações], fDoacoes[resultado_triagem] = "Inapto" )
+		formatString: #,##0
+		lineageTag: 1235849f-b37b-4aeb-9170-3d007fe2178a
+
+	measure 'Taxa de Inaptidão' = DIVIDE ( [Doações Inaptas], [Doações] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3c5cebd1-d3ce-4d08-80fd-7a3c4b240870
+
+	measure 'Meta de Doações' =
+			
+			SUMX (
+			    VALUES ( dCalendario[AnoMês Nº] ),
+			    SUM ( dUnidade[meta_doacoes_mes] )
+			)
+		formatString: #,##0
+		lineageTag: 00a3df60-3bba-48e4-be9b-06372a073848
+
+	measure '% da Meta' = DIVIDE ( [Doações], [Meta de Doações] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8de865f0-e243-4068-8895-bce1cda3b666
+
+	measure 'Cor % da Meta' =
+			
+			VAR p = [% da Meta]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), BLANK (),
+			        p >= 1,   "#2E8B57",
+			        p >= 0.8, "#E3A008",
+			        "#E0565B"
+			    )
+		lineageTag: f641b25f-7852-436c-a46b-1a9a8fb88b45
+
+	measure 'Doações Espontâneas' =
+			
+			CALCULATE ( [Doações], fDoacoes[tipo_doacao] = "Espontânea" )
+		formatString: #,##0
+		lineageTag: e1e8aff5-2155-4e50-8ffa-96b063a8f0db
+
+	measure 'Doações de Reposição' =
+			
+			CALCULATE ( [Doações], fDoacoes[tipo_doacao] = "Reposição" )
+		formatString: #,##0
+		lineageTag: 5bd1f4fe-ba67-427c-95b8-4171887c55f5
+
+	measure '% Espontânea' = DIVIDE ( [Doações Espontâneas], [Doações] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f8e3473e-f8fe-488b-9898-73cdcd9ebd61
+
+	measure 'Doadores Atendidos' = DISTINCTCOUNT ( fDoacoes[id_doador] )
+		formatString: #,##0
+		lineageTag: 84544a53-40a4-4b40-a672-cbe0ce26175d
+
+	measure 'Doações por Doador' = DIVIDE ( [Doações], [Doadores Atendidos] )
+		formatString: 0.0
+		lineageTag: ddb866aa-45ac-49f9-b287-eef38e45b263
+
+	measure Saídas =
+			
+			COUNTROWS ( fSaidas )
+		formatString: #,##0
+		displayFolder: Distribuição
+		lineageTag: 7619d241-dfc1-514f-901c-c90d1bf9fc61
+
+	measure '% das Saídas' =
+			
+			DIVIDE ( [Saídas], CALCULATE ( [Saídas], REMOVEFILTERS ( dHospital ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribuição
+		lineageTag: a80fb8a7-c44a-5382-9f45-8764a22e9dfd
+
+	measure 'Tempo Médio Produção até Saída (dias)' =
+			
+			AVERAGE ( fSaidas[dias_producao_saida] )
+		formatString: 0.0
+		displayFolder: Distribuição
+		lineageTag: 941f9674-f76d-5cbc-b2f0-770e0206a1b1
+
+	measure 'Saídas Mês Anterior' =
+			
+			CALCULATE (
+			    [Saídas],
+			    REMOVEFILTERS ( dCalendario ),
+			    DATEADD ( dCalendario[Data], -1, MONTH )
+			)
+		formatString: #,##0
+		displayFolder: Distribuição
+		lineageTag: 76e1e65b-0a09-5515-9410-53c46bdefb60
+
+	measure 'Variação Mensal das Saídas' =
+			
+			DIVIDE ( [Saídas] - [Saídas Mês Anterior], [Saídas Mês Anterior] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribuição
+		lineageTag: 9a79a7a8-1fad-5a76-abb9-7010eb3b5afc
+
+	measure 'Variação no Último Mês' =
+			
+			VAR UltimoMes = MAX ( dCalendario[AnoMês Nº] )
+			RETURN
+			    CALCULATE (
+			        [Variação Mensal das Saídas],
+			        REMOVEFILTERS ( dCalendario ),
+			        dCalendario[AnoMês Nº] = UltimoMes
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Distribuição
+		lineageTag: 89c5c85b-2004-5fcb-abb0-37cb5050b4da
+
+	column Column
+		formatString: 0
+		lineageTag: 18266708-3b34-49d5-86f4-fc578ca74818
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 100581963ff547eab865b9f1fb16423a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

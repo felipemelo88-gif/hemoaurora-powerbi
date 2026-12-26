@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "7c1a507d39cc561d7161",
+  "position": {
+    "x": 11.147398214674505,
+    "y": 323.27454822556064,
+    "z": 1000,
+    "height": 280.9144350097975,
+    "width": 887.33289788809054,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Bolsas Produzidas"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Bolsas Produzidas",
+              "nativeQueryRef": "Bolsas Produzidas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Bolsas Descartadas"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Bolsas Descartadas",
+              "nativeQueryRef": "Bolsas Descartadas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Descartes por Vencimento"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Descartes por Vencimento",
+              "nativeQueryRef": "Descartes por Vencimento"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Estoque Hoje"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Estoque Hoje",
+              "nativeQueryRef": "Estoque Hoje"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Vencendo em 7 Dias"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Vencendo em 7 Dias",
+              "nativeQueryRef": "Vencendo em 7 Dias"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "cartesianTrendVisual": [
+        {
+          "properties": {
+            "showDataLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "dataLabelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Estoque e Descarte.Bolsas Produzidas"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Estoque e Descarte.Bolsas Descartadas"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Estoque e Descarte.Descartes por Vencimento"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Estoque e Descarte.Estoque Hoje"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

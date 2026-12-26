@@ -1,0 +1,104 @@
+table fSaidas
+	lineageTag: f74d75ce-a055-495f-96e6-38a1378bea74
+
+	column id_saida
+		dataType: int64
+		formatString: 0
+		lineageTag: 719fdca0-3383-4307-b420-65dafa5a7827
+		summarizeBy: sum
+		sourceColumn: id_saida
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_bolsa
+		dataType: int64
+		formatString: 0
+		lineageTag: f731aa8a-9d6b-47d0-878f-1e26a6cafb80
+		summarizeBy: sum
+		sourceColumn: id_bolsa
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_hospital
+		dataType: int64
+		formatString: 0
+		lineageTag: 609b3766-2bea-4acc-91b5-e24663dab726
+		summarizeBy: none
+		sourceColumn: id_hospital
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e68d79f-7015-468f-9776-698a146d5a2c
+		summarizeBy: none
+		sourceColumn: id_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column componente
+		dataType: string
+		lineageTag: 01b5273d-2a9a-42c5-909e-b42e713c43c4
+		summarizeBy: none
+		sourceColumn: componente
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_sanguineo
+		dataType: string
+		lineageTag: 2a7c72c5-f530-49c5-89b1-b14d0e7d4d1f
+		summarizeBy: none
+		sourceColumn: tipo_sanguineo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_producao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 45a23da1-a5d7-4450-892f-b6d8d67e73ee
+		summarizeBy: none
+		sourceColumn: data_producao
+
+		variation Variação
+			isDefault
+			relationship: 0463cc8f-9878-4737-98ec-7245864239e8
+			defaultHierarchy: LocalDateTable_e2fb47ed-af1a-4add-973f-34ec2910c378.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_saida
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d150682f-a998-43e2-94e2-1f40652e4f94
+		summarizeBy: none
+		sourceColumn: data_saida
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column dias_producao_saida
+		dataType: int64
+		formatString: 0
+		lineageTag: a3f475fc-9926-46a2-8e79-44a3e736a3b2
+		summarizeBy: sum
+		sourceColumn: dias_producao_saida
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fSaidas = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_fSaidas"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

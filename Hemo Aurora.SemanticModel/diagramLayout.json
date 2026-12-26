@@ -1,0 +1,155 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 450.98660711644635,
+        "y": 465.64366324584392
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 145.71550889940937,
+            "y": 1492.3692691425922
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "b56542b2-5c1c-488a-9ba5-9e7d9ff9571c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1099.5478086143089,
+            "y": 1939.5755328530331
+          },
+          "nodeIndex": "dComponente",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 453.9459778133641,
+            "y": 1847.1348990429647
+          },
+          "nodeIndex": "dDoador",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 795.14980384262333,
+            "y": 1123.1918704804762
+          },
+          "nodeIndex": "dHospital",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1235.9747436599941,
+            "y": 1385.3226500393021
+          },
+          "nodeIndex": "dTipoSanguineo",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 376.2267053682981,
+            "y": 1193.1022895093836
+          },
+          "nodeIndex": "dUnidade",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 706.82586079100963,
+            "y": 1488.5360317595087
+          },
+          "nodeIndex": "fBolsas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 441.44632379560392,
+            "y": 1498.560932708871
+          },
+          "nodeIndex": "fDoacoes",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 973.94190785498643,
+            "y": 1489.6173645341596
+          },
+          "nodeIndex": "fSaidas",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1374.2592347605848,
+            "y": 1008.4741771389466
+          },
+          "nodeIndex": "Medidas",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1512.5437258611755,
+            "y": 803.4884199983245
+          },
+          "nodeIndex": "Estoque e Descarte",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70.955543900968848,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

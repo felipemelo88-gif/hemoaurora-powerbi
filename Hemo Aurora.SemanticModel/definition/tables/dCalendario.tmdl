@@ -1,0 +1,113 @@
+table dCalendario
+	lineageTag: b56542b2-5c1c-488a-9ba5-9e7d9ff9571c
+
+	column Data
+		formatString: d/m/yyyy
+		lineageTag: 8125664e-b3d7-4465-aade-d97eb708bd51
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variação
+			isDefault
+			relationship: d3941e6e-6761-48e9-92f6-391e86ba28b0
+			defaultHierarchy: LocalDateTable_fa791dd9-b6dc-41fb-be64-b2735a2d9ab1.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		formatString: 0
+		lineageTag: d956142e-31bc-4582-8842-4a3dbb32098f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: f44a5163-826f-4ce5-aeb1-b14236f0e993
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Nº'
+		formatString: 0
+		lineageTag: 08325a43-9743-4b56-8a37-8fbb5eca4087
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mês Nº]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		lineageTag: b8c3cfcb-5782-4191-a835-9dc876c56460
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês]
+		sortByColumn: 'Mês Nº'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês/Ano
+		lineageTag: a1ca956d-ad7a-4b96-b391-a3d7f7e83514
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês/Ano]
+		sortByColumn: 'AnoMês Nº'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AnoMês Nº'
+		dataType: int64
+		formatString: 0
+		lineageTag: 77fb14cc-0234-4453-9b80-2d266f635deb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [AnoMês Nº]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana'
+		lineageTag: 5587b17b-a5d6-4c16-9180-157f6dfdce5e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia da Semana]
+		sortByColumn: 'Dia da Semana Nº'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia da Semana Nº'
+		formatString: 0
+		lineageTag: 661786ad-6a9c-47c2-8775-c44586233243
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia da Semana Nº]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				
+				VAR Inicio = DATE ( 2025, 1, 1 )
+				VAR Hoje   = DATE ( 2026, 10, 31 )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( Inicio, Hoje ),
+				        "Ano", YEAR ( [Date] ),
+				        "Trimestre", "T" & QUARTER ( [Date] ),
+				        "Mês Nº", MONTH ( [Date] ),
+				        "Mês", FORMAT ( [Date], "mmm" ),
+				        "Mês/Ano", FORMAT ( [Date], "mmm/yy" ),
+				        "AnoMês Nº", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				        "Dia da Semana", FORMAT ( [Date], "ddd" ),
+				        "Dia da Semana Nº", WEEKDAY ( [Date], 2 )
+				    )
+
+	annotation PBI_Id = 89ddf2cdd0854a558dbca45d25098530
+

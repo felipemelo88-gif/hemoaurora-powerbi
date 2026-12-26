@@ -1,0 +1,50 @@
+table dUnidade
+	lineageTag: 2a5a30dd-de2b-4c0f-aab1-84fb794b0aea
+
+	column id_unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: bdff42af-5b68-4d96-a083-879996889c1d
+		summarizeBy: none
+		sourceColumn: id_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_unidade
+		dataType: string
+		lineageTag: 83c394b2-efbb-4cc2-a00b-91b546205bbd
+		summarizeBy: none
+		sourceColumn: nome_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: c071556b-93e5-4616-8d63-ed4e44d1edbc
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_doacoes_mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 3875030d-beb1-43ea-8bf1-23a33782cd9f
+		summarizeBy: sum
+		sourceColumn: meta_doacoes_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dUnidade = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_dUnidade"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

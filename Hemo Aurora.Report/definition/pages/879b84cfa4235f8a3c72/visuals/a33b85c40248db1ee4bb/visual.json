@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a33b85c40248db1ee4bb",
+  "position": {
+    "x": 8.9179185717396035,
+    "y": 0,
+    "z": 0,
+    "height": 280.9144350097975,
+    "width": 590.81210537774871,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Taxa de Descarte"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Taxa de Descarte",
+              "nativeQueryRef": "Taxa de Descarte"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "% Descarte por Vencimento"
+                }
+              },
+              "queryRef": "Estoque e Descarte.% Descarte por Vencimento",
+              "nativeQueryRef": "% Descarte por Vencimento"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

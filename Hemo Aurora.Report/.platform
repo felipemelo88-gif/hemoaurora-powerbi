@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Hemo Aurora"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6de2ee84-d830-421b-96c3-a0fa53939ed5"
+  }
+}

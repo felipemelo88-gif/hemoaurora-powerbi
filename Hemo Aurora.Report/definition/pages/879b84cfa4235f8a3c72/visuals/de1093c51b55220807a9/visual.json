@@ -1,0 +1,142 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "de1093c51b55220807a9",
+  "position": {
+    "x": 11,
+    "y": 640,
+    "z": 2000,
+    "height": 280,
+    "width": 1880,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Saídas"
+                }
+              },
+              "queryRef": "Medidas.Saídas",
+              "nativeQueryRef": "Saídas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Tempo Médio Produção até Saída (dias)"
+                }
+              },
+              "queryRef": "Medidas.Tempo Médio Produção até Saída (dias)",
+              "nativeQueryRef": "Tempo Médio Produção até Saída (dias)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Saídas Mês Anterior"
+                }
+              },
+              "queryRef": "Medidas.Saídas Mês Anterior",
+              "nativeQueryRef": "Saídas Mês Anterior"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Variação no Último Mês"
+                }
+              },
+              "queryRef": "Medidas.Variação no Último Mês",
+              "nativeQueryRef": "Variação no Último Mês"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Saídas Médias por Dia (30d)"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Saídas Médias por Dia (30d)",
+              "nativeQueryRef": "Saídas Médias por Dia (30d)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Estoque e Descarte"
+                    }
+                  },
+                  "Property": "Cobertura de Estoque (dias)"
+                }
+              },
+              "queryRef": "Estoque e Descarte.Cobertura de Estoque (dias)",
+              "nativeQueryRef": "Cobertura de Estoque (dias)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "maxTiles": {
+              "expr": {
+                "Literal": {
+                  "Value": "6L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

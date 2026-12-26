@@ -1,0 +1,82 @@
+relationship ef340b61-2a6d-49cb-b45a-81ad47b10f43
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dDoador.data_nascimento
+	toColumn: LocalDateTable_be85bef7-e8ad-40a5-9f71-7bec205a8f06.Date
+
+relationship 96a66e72-530a-4db7-a921-e90f60aac386
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fBolsas.data_validade
+	toColumn: LocalDateTable_22524546-04ed-4f3b-945d-4f701e403248.Date
+
+relationship 26bdba99-3b65-4e69-8ba1-349d70c579b7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fBolsas.data_baixa
+	toColumn: LocalDateTable_989f23c4-03ba-48e9-a2e2-6b59cf489e8b.Date
+
+relationship 0463cc8f-9878-4737-98ec-7245864239e8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fSaidas.data_producao
+	toColumn: LocalDateTable_e2fb47ed-af1a-4add-973f-34ec2910c378.Date
+
+relationship 1c7afa52-c83c-4c00-a928-8c604667d363
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dDoador.data_cadastro
+	toColumn: LocalDateTable_056b00da-c6d5-48e6-b351-087be4f0a92c.Date
+
+relationship d3941e6e-6761-48e9-92f6-391e86ba28b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dCalendario.Data
+	toColumn: LocalDateTable_fa791dd9-b6dc-41fb-be64-b2735a2d9ab1.Date
+
+relationship 23a16d1f-faff-e24d-0c28-07cc8db6a141
+	fromColumn: fDoacoes.data_doacao
+	toColumn: dCalendario.Data
+
+relationship c7e28071-3d99-1c0e-63f3-58f841753a4f
+	fromColumn: fSaidas.data_saida
+	toColumn: dCalendario.Data
+
+relationship 8bf9d099-dada-b264-9ac5-ade52ce7712f
+	fromColumn: fBolsas.data_producao
+	toColumn: dCalendario.Data
+
+relationship 8ec1795d-13df-56a8-2061-52f16ae27dd4
+	fromColumn: fDoacoes.id_unidade
+	toColumn: dUnidade.id_unidade
+
+relationship 6bd2ea8d-3569-ff81-5c8b-5a518a0fdc19
+	fromColumn: fBolsas.id_unidade
+	toColumn: dUnidade.id_unidade
+
+relationship 52a5f041-ec56-1cf4-096d-f204cf7bf21d
+	fromColumn: fSaidas.id_unidade
+	toColumn: dUnidade.id_unidade
+
+relationship 1bb4c9f5-5d16-7195-1bdb-eddfe5c2c870
+	fromColumn: fSaidas.componente
+	toColumn: dComponente.componente
+
+relationship 75fcd0b8-0b50-2cd3-6dcf-d043784de992
+	fromColumn: fBolsas.componente
+	toColumn: dComponente.componente
+
+relationship 232da98d-b194-3ba4-26a7-91b7d5fa6e61
+	fromColumn: fSaidas.tipo_sanguineo
+	toColumn: dTipoSanguineo.tipo_sanguineo
+
+relationship b07cd9fa-b84c-040c-9fb5-be1f3cd9e8f3
+	fromColumn: fBolsas.tipo_sanguineo
+	toColumn: dTipoSanguineo.tipo_sanguineo
+
+relationship 49877fb3-b2a0-d9ce-f24f-a4c7433dd4f1
+	fromColumn: dDoador.tipo_sanguineo
+	toColumn: dTipoSanguineo.tipo_sanguineo
+
+relationship cd20960b-3bb3-8e66-abfb-d8968a83d532
+	fromColumn: fDoacoes.id_doador
+	toColumn: dDoador.id_doador
+
+relationship 95a1cf12-e67d-36ef-312f-b2fda96e8afb
+	fromColumn: fSaidas.id_hospital
+	toColumn: dHospital.id_hospital
+

@@ -1,0 +1,175 @@
+// =====================================================================
+// HemoAurora · Medidas DAX
+// Onde: crie uma tabela vazia só para medidas (Página Inicial > Inserir
+// dados > nome "_Medidas" > Carregar). Selecione essa tabela e use
+// "Nova medida" para cada bloco abaixo (uma medida por vez).
+// Nomes das tabelas supõem o modelo do LEIAME: fDoacoes, fBolsas,
+// fSaidas, dCalendario, dUnidade, dHospital, dDoador, dComponente,
+// dTipoSanguineo.
+// Valor esperado sem filtro (conferido nos dados) após "// =".
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 0. BASE
+// ---------------------------------------------------------------------
+
+Hoje = DATE ( 2026, 10, 31 )
+// "hoje" do briefing em um lugar só. Se um dia mudar, muda aqui.
+
+
+// ---------------------------------------------------------------------
+// 1. CAPTAÇÃO
+// ---------------------------------------------------------------------
+
+Doações = COUNTROWS ( fDoacoes )
+// = 5.111
+
+Doações Aptas =
+CALCULATE ( [Doações], fDoacoes[resultado_triagem] = "Apto" )
+// = 4.386
+
+Doações Inaptas =
+CALCULATE ( [Doações], fDoacoes[resultado_triagem] = "Inapto" )
+// = 725
+
+Taxa de Inaptidão = DIVIDE ( [Doações Inaptas], [Doações] )
+// = 14,2 %   (formato: Porcentagem, 1 casa)
+
+Meta de Doações =
+SUMX (
+    VALUES ( dCalendario[AnoMês Nº] ),
+    SUM ( dUnidade[meta_doacoes_mes] )
+)
+// Meta é mensal: soma a meta das unidades filtradas para cada mês do período.
+// = 7.920   (22 meses x 360)
+
+% da Meta = DIVIDE ( [Doações], [Meta de Doações] )
+// = 64,5 %
+
+Cor % da Meta =
+VAR p = [% da Meta]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( p ), BLANK (),
+        p >= 1,   "#2E8B57",   // bateu a meta
+        p >= 0.8, "#E3A008",   // perto (80 a 99 %)
+        "#E0565B"              // abaixo de 80 %
+    )
+// Usar em Formatação condicional > Cor > Formatar estilo: Valor do campo.
+
+Doações Espontâneas =
+CALCULATE ( [Doações], fDoacoes[tipo_doacao] = "Espontânea" )
+// = 3.520
+
+Doações de Reposição =
+CALCULATE ( [Doações], fDoacoes[tipo_doacao] = "Reposição" )
+// = 1.591
+
+% Espontânea = DIVIDE ( [Doações Espontâneas], [Doações] )
+// = 68,9 %
+
+Doadores Atendidos = DISTINCTCOUNT ( fDoacoes[id_doador] )
+// Doadores diferentes que compareceram no período. = 2.429
+
+Doações por Doador = DIVIDE ( [Doações], [Doadores Atendidos] )
+// = 2,1
+
+
+// ---------------------------------------------------------------------
+// 2. ESTOQUE E DESCARTE
+// ---------------------------------------------------------------------
+
+Bolsas Produzidas = COUNTROWS ( fBolsas )
+// Pela data de produção. = 11.305
+
+Bolsas Descartadas =
+CALCULATE ( [Bolsas Produzidas], fBolsas[status] = "Descartada" )
+// = 1.962
+
+Taxa de Descarte = DIVIDE ( [Bolsas Descartadas], [Bolsas Produzidas] )
+// Descartadas sobre produzidas no mesmo período de produção. = 17,4 %
+// Por componente: CH 13,2 % · PFC 15,9 % · CP 29,7 % · CRIO 18,9 %
+
+Descartes por Vencimento =
+CALCULATE ( [Bolsas Descartadas], fBolsas[motivo_descarte] = "Vencimento" )
+// = 1.650
+
+% Descarte por Vencimento =
+DIVIDE ( [Descartes por Vencimento], [Bolsas Descartadas] )
+// = 84,1 %
+
+Estoque Hoje =
+VAR H = [Hoje]
+RETURN
+    CALCULATE (
+        COUNTROWS ( fBolsas ),
+        REMOVEFILTERS ( dCalendario ),
+        fBolsas[data_producao] <= H,
+        ISBLANK ( fBolsas[data_baixa] ) || fBolsas[data_baixa] > H
+    )
+// Foto do estoque em 31/10/2026: já produzida e sem baixa até hoje.
+// Ignora o filtro de período de propósito (estoque é sempre "hoje"),
+// mas respeita unidade, componente e tipo sanguíneo. = 1.004
+
+Vencendo em 7 Dias =
+VAR H = [Hoje]
+RETURN
+    CALCULATE (
+        [Estoque Hoje],
+        fBolsas[data_validade] >= H,
+        fBolsas[data_validade] <= H + 7
+    )
+// Em estoque hoje e vence de 31/10 a 07/11/2026. = 32
+
+Saídas Médias por Dia (30d) =
+VAR H = [Hoje]
+RETURN
+    CALCULATE (
+        COUNTROWS ( fSaidas ),
+        REMOVEFILTERS ( dCalendario ),
+        fSaidas[data_saida] > H - 30,
+        fSaidas[data_saida] <= H
+    ) / 30
+// Consumo recente, base para a cobertura.
+
+Cobertura de Estoque (dias) =
+DIVIDE ( [Estoque Hoje], [Saídas Médias por Dia (30d)] )
+// Quantos dias o estoque atual dura no ritmo dos últimos 30 dias.
+// Responde "quais tipos estão em risco de faltar". CH total = 18,2 dias;
+// CH A+ = 12,8 (menor) · CH O- = 35,5 (maior).
+
+Cor Cobertura =
+VAR c = [Cobertura de Estoque (dias)]
+RETURN
+    SWITCH (
+        TRUE (),
+        ISBLANK ( c ), BLANK (),
+        c < 7,  "#E0565B",
+        c < 15, "#E3A008",
+        "#2E8B57"
+    )
+// Limites 7 e 15 dias são uma sugestão: ajuste se quiser.
+
+
+// ---------------------------------------------------------------------
+// 3. DISTRIBUIÇÃO
+// ---------------------------------------------------------------------
+
+Saídas = COUNTROWS ( fSaidas )
+// Bolsas enviadas a hospitais (sem as 12 órfãs). = 8.340
+
+% das Saídas =
+DIVIDE ( [Saídas], CALCULATE ( [Saídas], REMOVEFILTERS ( dHospital ) ) )
+// Participação de cada hospital. Santa Clara = 24,6 % (maior).
+
+Tempo Médio Produção até Saída (dias) =
+AVERAGE ( fSaidas[dias_producao_saida] )
+// = 12,9 dias · CP 2,5 · CH 14,9 · PFC 14,9 · CRIO 14,8
+
+Saídas Mês Anterior =
+CALCULATE ( [Saídas], DATEADD ( dCalendario[Data], -1, MONTH ) )
+
+Variação Mensal das Saídas =
+DIVIDE ( [Saídas] - [Saídas Mês Anterior], [Saídas Mês Anterior] )

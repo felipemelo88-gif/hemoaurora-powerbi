@@ -1,0 +1,87 @@
+table fDoacoes
+	lineageTag: 064b088b-20ed-4380-8f0f-54d1db9d5688
+
+	column id_doacao
+		dataType: int64
+		formatString: 0
+		lineageTag: 72c96f15-ac6c-4497-9fa5-4ff275f7d51a
+		summarizeBy: sum
+		sourceColumn: id_doacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_doador
+		dataType: int64
+		formatString: 0
+		lineageTag: 4213c1b9-5828-430b-bea6-eaaeb530e1fa
+		summarizeBy: none
+		sourceColumn: id_doador
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: befca4b0-0338-4ee9-b0a1-de2dbb4e4290
+		summarizeBy: none
+		sourceColumn: id_unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_doacao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0ebd49b9-9e6c-422e-907c-8a889a2eee77
+		summarizeBy: none
+		sourceColumn: data_doacao
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column tipo_doacao
+		dataType: string
+		lineageTag: 8867f11c-c39f-4863-b122-709c227e0665
+		summarizeBy: none
+		sourceColumn: tipo_doacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column resultado_triagem
+		dataType: string
+		lineageTag: 735d2c3c-b929-4f71-98cf-be16eecba7f3
+		summarizeBy: none
+		sourceColumn: resultado_triagem
+
+		annotation SummarizationSetBy = Automatic
+
+	column motivo_inaptidao
+		dataType: string
+		lineageTag: be6c3ffa-5255-4a96-a511-521c541d8355
+		summarizeBy: none
+		sourceColumn: motivo_inaptidao
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_ml
+		dataType: int64
+		formatString: 0
+		lineageTag: e9751bf8-7d6b-44d9-81e3-2e88af8fbe71
+		summarizeBy: sum
+		sourceColumn: volume_ml
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fDoacoes = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_fDoacoes"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

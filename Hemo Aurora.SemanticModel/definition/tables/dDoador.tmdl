@@ -1,0 +1,112 @@
+table dDoador
+	lineageTag: 99dbd379-b081-4184-a234-2ccbcb43fc2d
+
+	column id_doador
+		dataType: int64
+		formatString: 0
+		lineageTag: 64cd9089-6ce7-4a4a-9a23-dd35fb65f2a1
+		summarizeBy: none
+		sourceColumn: id_doador
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: e2eb9362-e576-49e5-b4d4-cb0ea395e1b7
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_nascimento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 92cc3bc6-c67e-454a-aee1-7078732ee826
+		summarizeBy: none
+		sourceColumn: data_nascimento
+
+		variation Variação
+			isDefault
+			relationship: ef340b61-2a6d-49cb-b45a-81ad47b10f43
+			defaultHierarchy: LocalDateTable_be85bef7-e8ad-40a5-9f71-7bec205a8f06.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column idade_hoje
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e49dd6d-6d69-4c28-82c7-31ee6d284b75
+		summarizeBy: sum
+		sourceColumn: idade_hoje
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: 1396c6e1-821d-4463-b558-16a7e07ce1f3
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+		sortByColumn: faixa_etaria_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria_ordem
+		dataType: int64
+		formatString: 0
+		lineageTag: c2fa8090-7e21-4f2b-b54d-13445f374f12
+		summarizeBy: sum
+		sourceColumn: faixa_etaria_ordem
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_sanguineo
+		dataType: string
+		lineageTag: ad415be5-7869-4d16-8df5-e1b076afbc2f
+		summarizeBy: none
+		sourceColumn: tipo_sanguineo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 6e341394-f8da-4da4-996f-e496efadc134
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_cadastro
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: bc507c26-931c-41c8-abbc-6dbf60a443a5
+		summarizeBy: none
+		sourceColumn: data_cadastro
+
+		variation Variação
+			isDefault
+			relationship: 1c7afa52-c83c-4c00-a928-8c604667d363
+			defaultHierarchy: LocalDateTable_056b00da-c6d5-48e6-b351-087be4f0a92c.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition dDoador = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_dDoador"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Exception
+

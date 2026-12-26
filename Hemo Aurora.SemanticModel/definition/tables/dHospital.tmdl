@@ -1,0 +1,41 @@
+table dHospital
+	lineageTag: bba33240-3f18-4e0e-86dc-65f6fe207b60
+
+	column id_hospital
+		dataType: int64
+		formatString: 0
+		lineageTag: 4034d890-be40-44c9-aec3-ba465b43c927
+		summarizeBy: none
+		sourceColumn: id_hospital
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_hospital
+		dataType: string
+		lineageTag: 5e435ba4-a51b-46db-9530-7bd0fe9a28cc
+		summarizeBy: none
+		sourceColumn: nome_hospital
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: 210a6206-f1ed-4aa0-a5a7-6cfbcc55a6dc
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dHospital = m
+		mode: import
+		source =
+				let
+				  Origem = Sql.Database("localhost", "HemoAurora"),
+				  #"Navegação 1" = Origem{[Schema = "dbo", Item = "vw_dHospital"]}[Data]
+				in
+				  #"Navegação 1"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
